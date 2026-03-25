@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panda Noodle </title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Fredoka One', cursive;
+      display: flex;
+      height: 100vh;
+    }
+    .left {
+      flex: 1;
+      background: url(panda\ logo.png) no-repeat center/cover;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 2px 2px 5px rgb(190, 15, 15); black;
+    }
+    .left h1 { font-size: 3em; margin: 0; }
+    .left h2 { font-size: 1.5em; margin: 0; }
+    .right {
+      flex: 1;
+      background: #f9f9f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      width: 80%;
+    }
+    h3 { text-align: center; margin-bottom: 10px; }
+    p { text-align: center; margin-bottom: 20px; }
+    label { display: block; margin-top: 10px; }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #070707;
+    }
+    button {
+      background: #e63946;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover { background: #d62828; }
+    .menu {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+    }
+    .menu-item { text-align: center; }
+    .menu-item img { width: 100px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+  <div class="left">
+    <h1>Panda</h1>
+    <h2>Noodle</h2>
+  </div>
+
+  <div class="right">
+    <form id="miFormulario">
+      <h3>Realiza tu pedido</h3>
+      <p>Todas las pastas a <strong>$185.00</strong></p>
+
+      <div class="menu">
+        <div class="menu-item">
+          <img src="pasta.jpeg" alt="Alfredo">
+          <p>Alfredo</p>
+        </div>
+        <div class="menu-item">
+          <img src="tallarines chinos.jfif" alt="tallarines chinos">
+          <p>tallarines chinos</p>
+        </div>
+        <div class="menu-item">
+          <img src="Espagueti verde.png" alt="Espagueti verdi">
+          <p>Espagueti verde</p>
+        </div>
+      </div>
+
+      <label for="pasta">Pasta</label>
+      <select id="pasta" name="pasta" required>
+        <option value="">-- Elige una opción --</option>
+        <option value="Alfredo">Alfredo</option>
+        <option value="tallarines chinos"> tallarines chinos</option>
+        <option value="Espagueti verde">Espagueti verde</option>
+      </select>
+
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" name="nombre" required>
+
+      <label for="direccion">Dirección</label>
+      <input type="text" id="direccion" name="direccion" required>
+
+      <label for="telefono">Teléfono</label>
+      <input type="tel" id="telefono" name="telefono" required>
+
+      <button type="submit">Enviar Pedido</button>
+    </form>
+    <p class="mensaje" id="mensaje"></p>
+  </div>
+
+  <script>
+    const url = "https://script.google.com/macros/s/AKfycbyA8nh9b1opT7sOznCvhh2gXunzI7q_I604xlQ1RTY8AEyXBNrix0xKH-p6bcSMri0K8w/exec";
+
+    document.getElementById("miFormulario").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const datos = {
+        nombre: document.getElementById("nombre").value,
+        telefono: document.getElementById("telefono").value,
+        direccion: document.getElementById("direccion").value,
+        pasta: document.getElementById("pasta").value
+      };
+
+      fetch(url, {
+        method: "POST",
+        body: JSON.stringify(datos)
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("mensaje").innerHTML = "Datos guardados correctamente ✔️";
+        document.getElementById("miFormulario").reset();
+      })
+      .catch(error => {
+        document.getElementById("mensaje").innerHTML = "Error al guardar ❌";
+      });
+    });
+  </script>
+
+</body>
+</html>
